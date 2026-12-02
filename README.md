@@ -23,7 +23,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The SQLite database is created at `instance/dormdine.sqlite3` and the initial 12 complete property listings are seeded automatically.
+Keep the terminal open while the server is running. Then open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a browser on the same computer. This is a local-only address; it will not open from GitHub unless the app is running on your computer. The SQLite database is created at `instance/dormdine.sqlite3` and the initial 12 complete property listings are seeded automatically.
 
 ## Create the first admin
 

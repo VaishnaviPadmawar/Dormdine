@@ -49,8 +49,8 @@ SQLite needs a persistent disk/volume on the host. If the provider has an epheme
 
 The static site is published at [https://vaishnavipadmawar.github.io/Dormdine/](https://vaishnavipadmawar.github.io/Dormdine/). The Pages workflow deploys on pushes to `main` and can also be run manually. In the repository's **Settings > Pages**, select **GitHub Actions** as the build and deployment source if it is not already selected.
 
-GitHub Pages serves only the static HTML, CSS, and image files; it does not run the Python backend, admin dashboard, or SQLite database. Question and review submissions therefore require the app to run on a Python host. Property photos are excluded from this repository and will not appear on Pages unless authorized image files are added to version control.
+GitHub Pages serves only the static HTML, CSS, and image files; it does not run the Python backend, admin dashboard, or SQLite database. Question and review submissions therefore require the app to run on a Python host. The property photos and homepage background image are included in the public site.
 
 ## Images
 
-Property photos and the photographic home-page background are excluded from this public repository. Add authorized image files locally under `images/` to display them; confirm redistribution permission before publishing any photos.
+Property photos and the photographic home-page background under `images/` are published with this public repository and its GitHub Pages site.

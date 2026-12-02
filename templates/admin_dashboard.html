@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | DormDine{% endblock %}
+{% block page_content %}
+<section class="admin-page">
+    <div class="admin-heading">
+        <div>
+            <p class="eyebrow">DormDine administration</p>
+            <h1>Dashboard</h1>
+        </div>
+        <div class="admin-actions">
+            <a class="button-link" href="{{ url_for('admin_property_new') }}">Add property</a>
+            <form method="post" action="{{ url_for('admin_logout') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <button class="button-secondary" type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="admin-panel" id="properties">
+        <h2>Properties</h2>
+        <p>Only published properties with a photo, address, phone, and details appear publicly.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>Type</th><th>Status</th><th>Featured</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for place in properties %}
+                        <tr>
+                            <td>{{ place.name }}</td>
+                            <td>{{ place.category|title }}</td>
+                            <td>{{ "Published" if place.published else "Draft" }}</td>
+                            <td>{{ "Yes" if place.featured else "No" }}</td>
+                            <td class="table-actions">
+                                <a href="{{ url_for('admin_property_edit', property_id=place.id) }}">Edit</a>
+                                <form method="post" action="{{ url_for('admin_property_delete', property_id=place.id) }}"
+                                      onsubmit="return confirm('Delete this property and its questions/reviews?')">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                                    <button class="text-button danger-text" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5">No properties have been added.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-panel" id="questions">
+        <h2>Private questions</h2>
+        <p>Questions and email addresses are visible only to signed-in admins.</p>
+        <div class="submission-list">
+            {% for question in questions %}
+                <article class="submission-card">
+                    <div class="submission-heading">
+                        <h3>{{ question.property_name }}</h3>
+                        <span class="status-badge status-{{ question.status }}">{{ question.status|title }}</span>
+                    </div>
+                    <p>{{ question.question }}</p>
+                    <p class="submission-contact">{{ question.name }} · <a href="mailto:{{ question.email }}">{{ question.email }}</a></p>
+                    <small>{{ question.created_at }}</small>
+                    <form method="post" action="{{ url_for('admin_question_update', question_id=question.id) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                        <label>
+                            Status
+                            <select name="status">
+                                <option value="new" {% if question.status == "new" %}selected{% endif %}>New</option>
+                                <option value="resolved" {% if question.status == "resolved" %}selected{% endif %}>Resolved</option>
+                            </select>
+                        </label>
+                        <button type="submit">Update question</button>
+                    </form>
+                </article>
+            {% else %}
+                <p class="empty-state">No questions have been submitted.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="admin-panel" id="reviews">
+        <h2>Review moderation</h2>
+        <div class="submission-list">
+            {% for review in reviews %}
+                <article class="submission-card">
+                    <div class="submission-heading">
+                        <h3>{{ review.property_name }} · {{ review.rating }}/5</h3>
+                        <span class="status-badge status-{{ review.status }}">{{ review.status|title }}</span>
+                    </div>
+                    <p>{{ review.review_text }}</p>
+                    <p class="submission-contact">{{ review.name }}</p>
+                    <small>{{ review.created_at }}</small>
+                    <form class="moderation-form" method="post" action="{{ url_for('admin_review_update', review_id=review.id) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                        <label>
+                            Status
+                            <select name="status">
+                                {% for status in ("pending", "approved", "rejected") %}
+                                    <option value="{{ status }}" {% if review.status == status %}selected{% endif %}>{{ status|title }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                        <button type="submit">Save status</button>
+                        <button class="button-danger" type="submit" name="action" value="delete">Delete</button>
+                    </form>
+                </article>
+            {% else %}
+                <p class="empty-state">No reviews have been submitted.</p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

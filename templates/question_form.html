@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Ask a Question | DormDine{% endblock %}
+{% block page_content %}
+<section class="form-page">
+    <form class="form-card" method="post" action="{{ url_for('question_form') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <h1>Ask a question</h1>
+        <p>Your question is private and will be visible only to the DormDine admin team.</p>
+        <label>
+            Hostel or mess
+            <select name="property_slug" required>
+                <option value="">Choose a listing</option>
+                {% for place in properties %}
+                    <option value="{{ place.slug }}" {% if selected == place.slug %}selected{% endif %}>
+                        {{ place.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Your name
+            <input name="name" maxlength="80" required autocomplete="name">
+        </label>
+        <label>
+            Email
+            <input type="email" name="email" maxlength="254" required autocomplete="email">
+        </label>
+        <label>
+            Question
+            <textarea name="question" minlength="5" maxlength="2000" required rows="6"></textarea>
+        </label>
+        <button type="submit">Send question privately</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+        <!-- website Header -->
+        <header class="website_header">
+            <nav>
+                <ul class="sidebar">
+                    <li onclick="hideSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="28px"
+                                viewBox="0 -960 960 960" width="28px" fill="#FFFFFF">
+                                <path
+                                    d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+                            </svg></a></li><br>
+                    <li class="hovereffect"><a href="index.html"><i class="fa-sharp fa-solid fa-house"></i> &nbsp;Home</a>
+                    </li>
+                    <li class="hovereffect"><a href="Hostels.html"><i class="fa-sharp fa-solid fa-hotel"></i> &nbsp;Hostels</a></li>
+                    <li class="hovereffect"><a href="Mess.html"><i class="fa-solid fa-utensils"></i> &nbsp;Mess</a></li>
+                    <li class="hovereffect"><a href="user.html"><i class="fa-solid fa-user"></i> &nbsp;User</a></li>
+                </ul>
+    
+                <ul>
+                    <img src="images/dormdine-logo.svg" id="Logo" alt="DormDine logo">
+                    <li><a class="Website_name">DormDine <br> </a></li>
+                    <li class="hideonsmallscreen hovereffect"><a href="index.html">Home</a></li>
+                    <li class="hideonsmallscreen hovereffect"><a href="Hostels.html">Hostels</a></li>
+                    <li class="hideonsmallscreen hovereffect"><a href="Mess.html">Mess</a></li>
+                    <li onclick="showSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="26px"
+                                viewBox="0 -960 960 960" width="26px" fill="#FFFFFF">
+                                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+                            </svg></a></li>
+                </ul>
+            </nav>
+        </header>
+        <!--------------------------------------------------------------------------------------------------->
+
+        <!-- Hostels options -->
+        <div class="HostelHead">
+            <h1>Hostels</h1>
+         <a href="#" class="hostelBT_Option">GIRLS</a>
+        <a href="#" class="hostelBT_Option">BOYS</a>
+        </div>
+
+       <section class="Hostel">
+        <!-- Dhanashree girls hostel -->
+        <div class="Hostels-option">
+            <div class="Info_container">
+                <div class="imgwrapper">
+                    <img src="images/dhanashree-hostel.jpg" alt="Dhanashree Girls Hostel exterior">
+                </div>
+                <div class="contentwrapper">
+                    <div class="info">
+                        <h2>Dhanashree Girls Hostel</h2>
+                        <p><i class="fa-solid fa-location-dot"></i> Raigad Nagar, near MGM College, Nanded 431601 | <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Raigad+Nagar%2C+near+MGM+College%2C+Nanded+431601" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <div class="buttons">
+                            <a href="tel:9654327890" class="contact"><i class="fa-solid fa-phone"></i> 9654327890</a>
+                            <a href="Dhanashreegirlshostel.html" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maniyar girls hostel -->
+        <div class="Hostels-option">
+            <div class="Info_container">
+                <div class="imgwrapper">
+                    <img src="images/maniyar-hostel.jpg" alt="Maniyar Girls Hostel exterior">
+                </div>
+                <div class="contentwrapper">
+                    <div class="info">
+                        <h2>Maniyar Girls Hostel</h2>
+                        <p><i class="fa-solid fa-location-dot"></i> Nath Nagar, near MGM College, Nanded 431601 | <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nath+Nagar%2C+near+MGM+College%2C+Nanded+431601" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <div class="buttons">
+                            <a href="tel:9423139007" class="contact"><i class="fa-solid fa-phone"></i> 9423139007</a>
+                            <a href="Maniyargirlshostel.html" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Samarth boys hostel -->
+        <div class="Hostels-option">
+            <div class="Info_container">
+                <div class="imgwrapper">
+                    <img src="images/samarth-boys-hostel.jpg" alt="Shri Samarth Boys Hostel sign and building">
+                </div>
+                <div class="contentwrapper">
+                    <div class="info">
+                        <h2>Samarth Boys Hostel</h2>
+                        <p><i class="fa-solid fa-location-dot"></i> Near Namaskar Chowk, Nanded 431605 | <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Near+Namaskar+Chowk%2C+Nanded+431605" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <div class="buttons">
+                            <a href="tel:9096149032" class="contact"><i class="fa-solid fa-phone"></i>9096149032  </a>
+                            <a href="Samarthboyshostel.html" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sana boys hostel -->
+        <div class="Hostels-option">
+            <div class="Info_container">
+                <div class="imgwrapper">
+                    <img src="images/sana-boys-hostel.jpg" alt="Sana House Boys Hostel sign and building">
+                </div>
+                <div class="contentwrapper">
+                    <div class="info">
+                        <h2>Sana Boys Hostel</h2>
+                        <p><i class="fa-solid fa-location-dot"></i> Namaskar Chowk, Nanded 431605 | <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Namaskar+Chowk%2C+Nanded+431605" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <div class="buttons">
+                            <a href="tel:8446660966" class="contact"><i class="fa-solid fa-phone"></i>  8446660966</a>
+                            <a href="Sanaboyshostel.html" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       </section> 
+    
+    <!-------------------------------------------------------------------------------------------------->
+    <!-- website footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section footer-infoabout">
+                <h2>About</h2>
+                <p>DormDine helps you find reliable hostels and dining options.
+                    Our mission is to make it easier to find comfortable accommodation and convenient dining options.</p>
+            </div>
+
+
+            <div class="footer-section footer-links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Hostels.html">Hostel</a></li>
+                    <li><a href="Mess.html">Mess</a></li>
+                    <li><a href="Contactus.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-section footer-contact">
+                <h2>Contact</h2>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> &nbsp; 859 Kalyan Apartment, Nanded</li>
+                    <li><i class="fa-solid fa-envelope"></i> &nbsp;info@dormdine.com</li>
+                    <li><i class="fa-solid fa-phone"></i> &nbsp; (123) 456-7890</li>
+                </ul>
+            </div>
+        </div>
+        <br>
+        <hr>
+        <div class="footer-copyright">
+            Copyright&nbsp;&copy; 2024 DormDine. All rights reserved.
+        </div>
+    </footer>
+
+
+<!------------------------------------------------------------------------------------------------------>
+
+ <!-- javascript -->
+    <script>
+        function showSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'flex';
+        }
+        function hideSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

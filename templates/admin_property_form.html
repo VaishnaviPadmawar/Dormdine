@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | DormDine{% endblock %}
+{% block page_content %}
+<section class="form-page admin-form-page">
+    <form class="form-card" method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <h1>{{ title }}</h1>
+        {% if errors %}
+            <div class="form-errors" role="alert">
+                <p>Please fix the following:</p>
+                <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+            </div>
+        {% endif %}
+        <label>
+            Property name
+            <input name="name" value="{{ values.name }}" maxlength="120" required>
+        </label>
+        <label>
+            Category
+            <select name="category" required>
+                <option value="hostel" {% if values.category == "hostel" %}selected{% endif %}>Hostel</option>
+                <option value="mess" {% if values.category == "mess" %}selected{% endif %}>Mess</option>
+            </select>
+        </label>
+        <label>
+            Address
+            <input name="address" value="{{ values.address }}" maxlength="240">
+        </label>
+        <label>
+            Phone
+            <input name="phone" value="{{ values.phone }}" maxlength="40" inputmode="tel">
+        </label>
+        <label>
+            Verified property photo
+            <select name="image_filename">
+                <option value="">Choose an existing project photo</option>
+                {% for image in image_choices %}
+                    <option value="{{ image }}" {% if values.image_filename == image %}selected{% endif %}>{{ image }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Details
+            <textarea name="details" maxlength="3000" rows="6">{{ values.details }}</textarea>
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox" name="featured" value="1" {% if values.featured %}checked{% endif %}>
+            Feature on the homepage
+        </label>
+        <label>
+            Visibility
+            <select name="published">
+                <option value="0" {% if not values.published %}selected{% endif %}>Save as draft</option>
+                <option value="1" {% if values.published %}selected{% endif %}>Publish</option>
+            </select>
+        </label>
+        <p class="section-note">Publishing requires a name, category, address, valid phone number, existing photo, and details. Drafts are not shown publicly.</p>
+        <div class="form-actions">
+            <button type="submit">Save property</button>
+            <a class="button-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

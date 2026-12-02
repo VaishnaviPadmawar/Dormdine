@@ -1,0 +1,505 @@
+.site-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px clamp(18px, 5vw, 64px);
+    background: #23313f;
+    color: #ecf0f1;
+}
+
+.site-footer p {
+    margin-top: 8px;
+}
+
+.site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.site-footer nav a,
+.site-footer a {
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.footer-copyright {
+    align-self: flex-end;
+    font-size: 0.9rem;
+}
+
+.flash-stack {
+    position: fixed;
+    z-index: 1100;
+    top: 78px;
+    right: 16px;
+    display: grid;
+    width: min(420px, calc(100vw - 32px));
+    gap: 8px;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 18px #0002;
+}
+
+.flash-success {
+    border-left: 5px solid #228a57;
+}
+
+.flash-error {
+    border-left: 5px solid #bd3f45;
+}
+
+.home-listings {
+    padding: 20px 0 36px;
+}
+
+.home-listings .Mess-container,
+.home-listings .Hostel-container {
+    padding-top: 28px;
+}
+
+.home-listings .content {
+    padding: 0 14px 18px;
+}
+
+.home-listings .content h3 {
+    margin: 8px 0;
+}
+
+.home-listings .content p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.phone-link {
+    color: #007bff;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.map-link {
+    display: inline-flex;
+    color: #007bff;
+    font-size: 1.15em;
+    text-decoration: none;
+}
+
+.map-link:focus-visible,
+.phone-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    border-radius: 5px;
+    background: #0e0336;
+    color: #fff;
+    text-decoration: none;
+}
+
+.listing-page {
+    min-height: 70vh;
+    padding-bottom: 36px;
+}
+
+.listing-page .HostelHead {
+    margin-bottom: 18px;
+}
+
+.empty-state {
+    padding: 18px;
+    border-radius: 8px;
+    background: #f5f7f7;
+    color: #53606a;
+}
+
+.Full_Content {
+    margin-top: 80px;
+}
+
+.property-heading {
+    gap: 24px;
+    align-items: center;
+}
+
+.property-heading .HTInfo-right {
+    flex: 1;
+}
+
+.property-category,
+.eyebrow {
+    color: #268064;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.HTInfo-right .Contact_Number {
+    width: auto;
+    height: auto;
+    padding: 0;
+    color: #007bff;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.property-section {
+    margin: 20px 0;
+    padding: clamp(18px, 3vw, 32px);
+    background: #fff;
+    border-radius: 8px;
+}
+
+.property-section h2 {
+    margin-bottom: 14px;
+    color: #0e0336;
+}
+
+.property-details {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+.detail-photo {
+    display: block;
+    width: min(100%, 360px);
+    max-height: 560px;
+    margin: 0 auto;
+    object-fit: contain;
+    background: #f6f7f7;
+    border-radius: 8px;
+}
+
+.button-link,
+.form-card button,
+.submission-card button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #207d5d;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-link:hover,
+.form-card button:hover,
+.submission-card button:hover {
+    background: #17684c;
+}
+
+.section-note {
+    margin: 8px 0 16px;
+    color: #5f6b76;
+    line-height: 1.5;
+}
+
+.review-list,
+.submission-list {
+    display: grid;
+    gap: 14px;
+}
+
+.review-card,
+.submission-card,
+.admin-panel {
+    padding: 18px;
+    border: 1px solid #dfe5e7;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.review-card h3,
+.submission-card h3 {
+    margin: 5px 0 8px;
+}
+
+.review-rating {
+    color: #b57900;
+    letter-spacing: 0.1em;
+}
+
+.review-form {
+    margin-top: 24px;
+}
+
+.form-page {
+    min-height: 70vh;
+    padding: 110px 16px 48px;
+}
+
+.form-card {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 700px);
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid #dfe5e7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 28px #23313f12;
+}
+
+.compact-form {
+    max-width: 460px;
+}
+
+.form-card h1 {
+    color: #0e0336;
+}
+
+.form-card p {
+    line-height: 1.5;
+}
+
+.form-card label,
+.submission-card label {
+    display: grid;
+    gap: 7px;
+    color: #283642;
+    font-weight: 650;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea,
+.submission-card select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #bcc7cc;
+    border-radius: 6px;
+    background: #fff;
+    color: #263238;
+    font: inherit;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus,
+.submission-card select:focus {
+    outline: 3px solid #207d5d33;
+    border-color: #207d5d;
+}
+
+.form-card .checkbox-label {
+    display: flex;
+    align-items: center;
+}
+
+.form-card .checkbox-label input {
+    width: 18px;
+    min-height: 18px;
+}
+
+.form-errors {
+    padding: 12px 16px;
+    border-left: 4px solid #bd3f45;
+    background: #fff4f4;
+    color: #842c32;
+}
+
+.form-errors ul {
+    margin: 8px 0 0 20px;
+}
+
+.form-actions,
+.admin-actions,
+.moderation-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid #71808a;
+    border-radius: 6px;
+    background: #fff;
+    color: #293843;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-danger {
+    background: #a9333b !important;
+}
+
+.admin-page {
+    display: grid;
+    gap: 24px;
+    max-width: 1200px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 108px 18px 48px;
+}
+
+.admin-heading,
+.submission-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-heading h1 {
+    color: #0e0336;
+}
+
+.admin-panel > h2 {
+    margin-bottom: 10px;
+    color: #0e0336;
+}
+
+.admin-panel > p {
+    margin-bottom: 16px;
+    color: #5f6b76;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-panel th,
+.admin-panel td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e4e9eb;
+    vertical-align: top;
+}
+
+.table-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.table-actions a {
+    color: #17684c;
+}
+
+.text-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.danger-text {
+    color: #a9333b;
+}
+
+.submission-card > p {
+    margin: 10px 0;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.submission-contact {
+    color: #4a5a64;
+}
+
+.submission-card small {
+    display: block;
+    margin: 8px 0 14px;
+    color: #697780;
+}
+
+.submission-card form:not(.moderation-form) {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+}
+
+.submission-card form:not(.moderation-form) label {
+    min-width: 180px;
+}
+
+.status-badge {
+    padding: 5px 9px;
+    border-radius: 99px;
+    background: #edf1f2;
+    font-size: 0.85rem;
+}
+
+.status-approved,
+.status-resolved,
+.status-published {
+    background: #e2f4e9;
+    color: #17613a;
+}
+
+.status-pending,
+.status-new {
+    background: #fff3d6;
+    color: #79550a;
+}
+
+.status-rejected,
+.status-draft {
+    background: #fbe6e7;
+    color: #8d2930;
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        flex-direction: column;
+    }
+
+    .footer-copyright {
+        align-self: auto;
+    }
+
+    .property-heading {
+        align-items: stretch;
+    }
+
+    .admin-heading,
+    .submission-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .submission-card form:not(.moderation-form) {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .table-actions {
+        flex-direction: column;
+    }
+}

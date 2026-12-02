@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | DormDine{% endblock %}
+{% block page_content %}
+<section class="listing-page">
+    <div class="HostelHead">
+        <h1>{{ title }}</h1>
+    </div>
+    <div class="Hostel">
+        {% for place in properties %}
+            <article class="Hostels-option">
+                <div class="Info_container">
+                    <div class="imgwrapper">
+                        <img src="{{ url_for('serve_image', filename=place.image_filename) }}" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                    <div class="contentwrapper">
+                        <div class="info">
+                            <h2>{{ place.name }}</h2>
+                            <p>{{ place.address }}</p>
+                            <p><a class="map-link" href="{{ place.address|maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                            <div class="buttons">
+                                <a href="tel:{{ place.phone|telephone_uri }}" class="contact">{{ place.phone }}</a>
+                                <a href="{{ url_for('property_detail', slug=place.slug) }}" class="read-more">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        {% else %}
+            <p class="empty-state">No complete listings are published in this category yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patil bhojanalaya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    
+    <!-- website Header -->
+
+     <header class="website_header">
+        <nav>
+            <ul class="sidebar">                <!---menu bar items -->
+                <li onclick="hideSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="28px"
+                            viewBox="0 -960 960 960" width="28px" fill="#FFFFFF">
+                            <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+                        </svg></a></li><br>
+                <li class="hovereffect"><a href="index.html"><i class="fa-sharp fa-solid fa-house"></i> &nbsp;Home</a>
+                </li>
+                <li class="hovereffect"><a href="Hostels.html"><i class="fa-sharp fa-solid fa-hotel"></i> &nbsp;Hostels</a></li>
+                <li class="hovereffect"><a href="Mess.html"><i class="fa-solid fa-utensils"></i> &nbsp;Mess</a></li>
+                <li class="hovereffect"><a href="user.html"><i class="fa-solid fa-user"></i> &nbsp;User</a></li>
+            </ul>
+
+            <ul>             <!-----On header items-->
+                <img src="images/dormdine-logo.svg" id="Logo" alt="DormDine logo">
+                <li><a class="Website_name">DormDine <br> </a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="index.html">Home</a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="Hostels.html">Hostels</a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="Mess.html">Mess</a></li>
+                <li onclick="showSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="26px"
+                            viewBox="0 -960 960 960" width="26px" fill="#FFFFFF">
+                            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+                        </svg></a></li>
+            </ul>
+        </nav>
+    </header> 
+    <section class="fullPage">
+        <div class="Full_Content">
+            <section class="S1">
+                <div class="HostelImage-left">
+                    <div class="HTimage-box">
+                        <img src="images/patil-bhojanalaya.jpg" alt="Patil Bhojanalaya storefront">
+                    </div>
+                </div>
+                <div class="HTInfo-right">
+                    <h1>Patil bhojanalaya</h1><br>
+                    <p><i class="fa-solid fa-location-dot"></i> Raigad nagar,near MGM college road,Nanded-431601 | <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Raigad+nagar%2Cnear+MGM+college+road%2CNanded-431601" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p><br>
+                    <p><i class="fa-regular fa-circle-dot fa-2xs"></i><strong>&nbsp;Open</strong> 24 hours | &nbsp; &nbsp;  &nbsp;<i class="fa-regular fa-circle-dot fa-2xs"></i> 2 years <strong>in business</strong></p>
+                    <div class="Contact_Number"><a href="tel:8669277549" aria-label="Call 8669277549"><i class="fa-solid fa-phone fa-shake fa-lg" style="color: #fcfcfd;"></i>&nbsp;8669277549</a></div>
+                </div>
+            </section>
+          <div class="nav_options">
+            <ul class="ul_option">
+               <li><a class="nav_link" href="#">Overview</a></li>
+               <li><a class="nav_link" href="#Photo_S">Photos</a></li>
+               <li><a class="nav_link" href="#QuickInfo_S">Quick Info</a></li>
+               <li><a class="nav_link" href="#Service_s">Services</a></li>
+            </ul>
+          </div>
+
+          <!-- Property photos -->
+        <section class="photos_body">
+            <div class="full_img" id="fullImgBox">
+                <img src="images/patil-bhojanalaya.jpg" alt="Patil Bhojanalaya storefront" id="fullImg">
+                <span onclick="closeFullImg()">X</span>
+            </div>
+            <br><br>
+            <div id="head_photos">Photos</div>
+            <div class="img_gallary" id="Photo_S">
+                <img src="images/patil-bhojanalaya.jpg" alt="Patil Bhojanalaya storefront" onclick="openFullImg(this.src)">
+            </div>
+            <br>
+            <hr class="HRline">
+        </section>
+
+    <!-- quick information -->
+      <section class="QuickInfo_body">
+        <div class="Quick_info" id="QuickInfo_S">
+            <h2>Quick Information</h2>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>Year of Establishment</h3>
+                    <p>2023</p>
+                </div>
+                <div class="info-box">
+                    <h3>Timings</h3>
+                    <p>Mon - Sun</p>
+                    <p class="adjustment">6:00 AM to 8:30 PM</p>
+                </div>
+                <div class="info-box">
+                    <h3>Permissions</h3>
+                    <p class="Rule">Additional guests are not allowed.</p>
+                    <p>Parents are allowed.</p>
+                </div>
+            </div>
+        </div>
+        <hr class="HRline">
+      </section>
+
+  <!-- services and facilities  -->
+  <section class="service_section" id="Service_s">
+    <h2>Services & Facilities</h2>
+    <div class="info-grid">
+        <div class="info-box">
+            <h3>Suitable for</h3>
+            <ul>
+                <li><i class="fa-regular fa-circle-check" style="color: #02e359;"></i> Students</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <h3>Meal times</h3>
+            <ul>
+                <li><i class="fa-regular fa-circle-check" style="color: #02e359;"></i> Lunch: 9 PM to 12 PM</li>
+                <li><i class="fa-regular fa-circle-check" style="color: #02e359;"></i> Dinner: 7 PM to 9 PM</li>
+            </ul>
+            <h3>Meal cost</h3>
+            <div class="rent">
+                <p>Full: <i class="fa-solid fa-indian-rupee-sign fa-xs"></i> 2300 per month</p>
+                <p>Half: <i class="fa-solid fa-indian-rupee-sign fa-xs"></i> 1500 per month</p>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>Meal plan</h3>
+            <ul>
+                <li><i class="fa-regular fa-circle-check" style="color: #02e359;"></i>Veg</li>
+                <li><i class="fa-regular fa-circle-check" style="color: #02e359;"></i> Non-vegetarian</li>
+            </ul>
+        </div>
+        <hr class="HRline">
+    </div>
+ </section>
+
+<!-- post questions and start review -->
+<section class="PostQ_review">
+    <div class="qa-section">
+        <div class="qa-box">
+            <h2>Questions & Answers</h2>
+            <p>Would you like to ask a question?</p>
+            <a href="PostQ.html">
+                <button class="qa-button">Post your Question</button>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+ <!-------------------------------------------------------------------------------------------------->
+    <!-- website footer -->
+     <footer>
+        <div class="footer-container">
+            <div class="footer-section footer-infoabout">
+                <h2>About</h2>
+                <p>DormDine helps you find reliable hostels and dining options.
+                    Our mission is to make it easier to find comfortable accommodation and convenient dining options.</p>
+            </div>
+
+
+            <div class="footer-section footer-links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Hostels.html">Hostel</a></li>
+                    <li><a href="Mess.html">Mess</a></li>
+                    <li><a href="Contactus.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-section footer-contact">
+                <h2>Contact</h2>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> &nbsp; 859 Kalyan Apartment,Nanded</li>
+                    <li><i class="fa-solid fa-envelope"></i> &nbsp;info@dormdine.com</li>
+                    <li><i class="fa-solid fa-phone"></i> &nbsp; (123) 456-7890</li>
+                </ul>
+            </div>
+        </div>
+        <br>
+        <hr>
+        <div class="footer-copyright">
+            Copyright&nbsp;&copy; 2024 DormDine. All rights reserved.
+        </div>
+    </footer> 
+
+
+<!-- --------------------------------------------------------------------------------------------------
+ -->
+ <!-- javascript -->
+     <script>
+        function showSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'flex';
+        }
+        function hideSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'none';
+        }
+
+    </script> 
+
+<!-- script for image close and open -->
+<script>
+    
+    let fullImgBox=document.getElementById("fullImgBox");
+    let fullImg=document.getElementById("fullImg");
+
+
+    function openFullImg(pic){
+        fullImgBox.style.display="flex";
+        fullImg.src=pic;
+    }
+
+    function closeFullImg(){
+        fullImgBox.style.display="none"; 
+    }
+</script>
+
+</body>
+</html>

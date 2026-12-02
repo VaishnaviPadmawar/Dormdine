@@ -1,0 +1,110 @@
+<!-- contactus  page -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactUs Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- website Header -->
+
+
+    <header class="website_header">
+        <nav>
+            <ul class="sidebar">                <!---menu bar items -->
+                <li onclick="hideSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="28px"
+                            viewBox="0 -960 960 960" width="28px" fill="#FFFFFF">
+                            <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+                        </svg></a></li><br>
+                <li class="hovereffect"><a href="index.html"><i class="fa-sharp fa-solid fa-house"></i> &nbsp;Home</a>
+                </li>
+                <li class="hovereffect"><a href="Hostels.html"><i class="fa-sharp fa-solid fa-hotel"></i> &nbsp;Hostels</a></li>
+                <li class="hovereffect"><a href="Mess.html"><i class="fa-solid fa-utensils"></i> &nbsp;Mess</a></li>
+                <li class="hovereffect"><a href="user.html"><i class="fa-solid fa-user"></i> &nbsp;User</a></li>
+            </ul>
+
+            <ul>             <!-----On header items-->
+                <img src="images/dormdine-logo.svg" id="Logo" alt="DormDine logo">
+                <li><a class="Website_name">DormDine <br> </a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="index.html">Home</a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="Hostels.html">Hostels</a></li>
+                <li class="hideonsmallscreen hovereffect"><a href="Mess.html">Mess</a></li>
+                <li onclick="showSidebar()"><a><svg xmlns="http://www.w3.org/2000/svg" height="26px"
+                            viewBox="0 -960 960 960" width="26px" fill="#FFFFFF">
+                            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+                        </svg></a></li>
+            </ul>
+        </nav>
+    </header>
+     <section>
+        <h1>Contact DormDine</h1>
+        <p>Contact details will be added soon. For questions about a specific listing, please check its detail page.</p>
+    </section>
+    <!-------------------------------------------------------------------------------------------------->
+    <!-- website footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section footer-infoabout">
+                <h2>About</h2>
+                <p>DormDine helps you find reliable hostels and dining options.
+                Our mission is to make it easier to find comfortable accommodation and convenient dining options.</p>
+            </div>
+
+
+            <div class="footer-section footer-links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Hostels.html">Hostel</a></li>
+                    <li><a href="Mess.html">Mess</a></li>
+                    <li><a href="Contactus.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-section footer-contact">
+                <h2>Contact</h2>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> &nbsp; 859 Kalyan Apartment, Nanded</li>
+                    <li><i class="fa-solid fa-envelope"></i> &nbsp;info@dormdine.com</li>
+                    <li><i class="fa-solid fa-phone"></i> &nbsp; (123) 456-7890</li>
+                </ul>
+            </div>
+        </div>
+        <br>
+        <hr>
+        <div class="footer-copyright">
+            Copyright&nbsp;&copy; 2024 DormDine. All rights reserved.
+        </div>
+    </footer>
+
+
+<!------------------------------------------------------------------------------------------------------>
+  
+ <!-- javascript  for open and close menu bar -->
+    <script>
+        function showSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'flex';
+        }
+        function hideSidebar() {
+            const sidebar = document.querySelector('.sidebar')
+            sidebar.style.display = 'none';
+        }
+    </script>
+
+
+
+</body>
+
+</html>

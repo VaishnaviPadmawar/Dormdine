@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ property.name }} | DormDine{% endblock %}
+{% block page_content %}
+<div class="Full_Content">
+    <section class="S1 property-heading">
+        <div class="HostelImage-left">
+            <img src="{{ url_for('serve_image', filename=property.image_filename) }}" alt="{{ property.name }}">
+        </div>
+        <div class="HTInfo-right">
+            <p class="property-category">{{ "Hostel" if property.category == "hostel" else "Mess" }}</p>
+            <h1>{{ property.name }}</h1>
+            <p>{{ property.address }} · <a class="map-link" href="{{ property.address|maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+            <p><a class="Contact_Number" href="tel:{{ property.phone|telephone_uri }}">{{ property.phone }}</a></p>
+        </div>
+    </section>
+
+    <nav class="nav_options" aria-label="Property sections">
+        <ul class="ul_option">
+            <li><a class="nav_link" href="#details">Details</a></li>
+            <li><a class="nav_link" href="#photos">Photos</a></li>
+            <li><a class="nav_link" href="#questions">Questions</a></li>
+            <li><a class="nav_link" href="#reviews">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <section class="property-section" id="details">
+        <h2>Property details</h2>
+        <p class="property-details">{{ property.details }}</p>
+    </section>
+
+    <section class="property-section" id="photos">
+        <h2>Photos</h2>
+        <img class="detail-photo" src="{{ url_for('serve_image', filename=property.image_filename) }}" alt="{{ property.name }}">
+    </section>
+
+    <section class="property-section" id="questions">
+        <h2>Ask a question privately</h2>
+        <p>Questions are sent to the DormDine team and are not displayed publicly.</p>
+        <a class="button-link" href="{{ url_for('question_form', property=property.slug) }}">Ask about this {{ property.category }}</a>
+    </section>
+
+    <section class="property-section" id="reviews">
+        <h2>Reviews</h2>
+        <p class="section-note">Reviews are shown only after admin approval.</p>
+        {% if reviews %}
+            <div class="review-list">
+                {% for review in reviews %}
+                    <article class="review-card">
+                        <p class="review-rating" aria-label="{{ review.rating }} out of 5 stars">{{ "★" * review.rating }}{{ "☆" * (5 - review.rating) }}</p>
+                        <h3>{{ review.name }}</h3>
+                        <p>{{ review.review_text }}</p>
+                        <small>{{ review.created_at }}</small>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No approved reviews yet.</p>
+        {% endif %}
+
+        <form class="form-card review-form" method="post" action="{{ url_for('submit_review', slug=property.slug) }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <h3>Leave a review</h3>
+            <p class="section-note">Your review will be checked by an admin before it appears here.</p>
+            <label>
+                Your name
+                <input name="name" maxlength="80" required autocomplete="name">
+            </label>
+            <label>
+                Rating
+                <select name="rating" required>
+                    <option value="">Choose a rating</option>
+                    {% for rating in range(5, 0, -1) %}
+                        <option value="{{ rating }}">{{ rating }} / 5</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Review
+                <textarea name="review_text" minlength="10" maxlength="1200" required rows="4"></textarea>
+            </label>
+            <button type="submit">Submit review</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

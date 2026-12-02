@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}DormDine | Hostel and Mess Directory{% endblock %}
+{% block page_content %}
+<section class="Home">
+    <div class="Home-content">
+        <h1>Welcome to DormDine!</h1>
+        <p>DormDine makes it easier to find a suitable hostel or mess nearby. Compare amenities, prices, and reviews in one place to save time and make an informed decision.</p>
+    </div>
+    <a href="#hostelandMess" class="scroll-down" aria-label="Explore listings">↓</a>
+</section>
+
+<section class="home-listings" id="hostelandMess">
+    <div class="Hostel-container">
+        <h2 class="hostelheading">Hostels</h2>
+        <div class="hostel-box">
+            {% for place in featured_hostels %}
+                <article class="box">
+                    <div class="hostelImage">
+                        <img src="{{ url_for('serve_image', filename=place.image_filename) }}" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                    <div class="content">
+                        <h3>{{ place.name }}</h3>
+                        <p>{{ place.address }}</p>
+                        <p><a class="map-link" href="{{ place.address|maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <p><a class="phone-link" href="tel:{{ place.phone|telephone_uri }}">{{ place.phone }}</a></p>
+                        <a href="{{ url_for('property_detail', slug=place.slug) }}" class="morebtn">View details</a>
+                    </div>
+                </article>
+            {% else %}
+                <p>No hostel listings are available yet.</p>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('hostels') }}" class="explore-link">Explore all hostels</a>
+    </div>
+
+    <div class="Mess-container">
+        <h2 class="Messheading">Mess (Dining)</h2>
+        <div class="Mess-box">
+            {% for place in featured_messes %}
+                <article class="box">
+                    <div class="MessImage">
+                        <img src="{{ url_for('serve_image', filename=place.image_filename) }}" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                    <div class="content">
+                        <h3>{{ place.name }}</h3>
+                        <p>{{ place.address }}</p>
+                        <p><a class="map-link" href="{{ place.address|maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><span aria-hidden="true">🗺️</span></a></p>
+                        <p><a class="phone-link" href="tel:{{ place.phone|telephone_uri }}">{{ place.phone }}</a></p>
+                        <a href="{{ url_for('property_detail', slug=place.slug) }}" class="morebtn">View details</a>
+                    </div>
+                </article>
+            {% else %}
+                <p>No mess listings are available yet.</p>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('messes') }}" class="explore-link">Explore all messes</a>
+    </div>
+</section>
+
+<section class="about-dormdine">
+    <h2>What is DormDine?</h2>
+    <p>DormDine helps students find suitable hostels and mess services. It provides information about amenities, prices, and reviews so users can compare options and make informed decisions.</p>
+</section>
+{% endblock %}
